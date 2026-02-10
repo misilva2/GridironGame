@@ -1,0 +1,136 @@
+{
+  "positions": [
+    {
+      "id": "QB",
+      "name": "Quarterback",
+      "abbreviation": "QB",
+      "category": "offense",
+      "keyAttributes": ["throwPower", "throwAccuracy", "awareness", "intelligence", "composure"],
+      "developmentCurve": {
+        "peakAge": 31,
+        "primeYears": [28, 35],
+        "declineRate": "slow"
+      },
+      "draftValue": "very-high",
+      "description": "The field general. Leadership, accuracy, and decision-making under pressure define elite quarterbacks."
+    },
+    {
+      "id": "RB",
+      "name": "Running Back",
+      "abbreviation": "RB",
+      "category": "offense",
+      "keyAttributes": ["speed", "agility", "strength", "stamina", "vision"],
+      "developmentCurve": {
+        "peakAge": 25,
+        "primeYears": [23, 28],
+        "declineRate": "fast"
+      },
+      "draftValue": "medium",
+      "description": "Explosive runners who can carry the offense. Speed, vision, and durability are critical."
+    },
+    {
+      "id": "WR",
+      "name": "Wide Receiver",
+      "abbreviation": "WR",
+      "category": "offense",
+      "keyAttributes": ["speed", "agility", "catching", "routeRunning", "jumping"],
+      "developmentCurve": {
+        "peakAge": 27,
+        "primeYears": [25, 30],
+        "declineRate": "medium"
+      },
+      "draftValue": "high",
+      "description": "Game-breakers who stretch the field. Elite speed, hands, and route-running separate stars from superstars."
+    },
+    {
+      "id": "TE",
+      "name": "Tight End",
+      "abbreviation": "TE",
+      "category": "offense",
+      "keyAttributes": ["strength", "catching", "blocking", "routeRunning", "awareness"],
+      "developmentCurve": {
+        "peakAge": 28,
+        "primeYears": [26, 31],
+        "declineRate": "slow"
+      },
+      "draftValue": "medium-high",
+      "description": "The ultimate weapon - must block like a lineman and catch like a receiver."
+    },
+    {
+      "id": "OL",
+      "name": "Offensive Lineman",
+      "abbreviation": "OL",
+      "category": "offense",
+      "keyAttributes": ["strength", "blockPower", "awareness", "technique", "stamina"],
+      "developmentCurve": {
+        "peakAge": 29,
+        "primeYears": [27, 33],
+        "declineRate": "slow"
+      },
+      "draftValue": "high",
+      "description": "The unsung heroes. Protect the QB and create running lanes with power and technique."
+    },
+    {
+      "id": "DL",
+      "name": "Defensive Lineman",
+      "abbreviation": "DL",
+      "category": "defense",
+      "keyAttributes": ["strength", "speed", "blockShedding", "passRush", "awareness"],
+      "developmentCurve": {
+        "peakAge": 28,
+        "primeYears": [26, 31],
+        "declineRate": "medium"
+      },
+      "draftValue": "high",
+      "description": "Dominant in the trenches. Disrupt offenses with power moves and relentless pressure."
+    },
+    {
+      "id": "LB",
+      "name": "Linebacker",
+      "abbreviation": "LB",
+      "category": "defense",
+      "keyAttributes": ["speed", "strength", "tackling", "awareness", "coverage"],
+      "developmentCurve": {
+        "peakAge": 27,
+        "primeYears": [25, 30],
+        "declineRate": "medium"
+      },
+      "draftValue": "medium-high",
+      "description": "The heart of the defense. Versatile playmakers who excel in run support and coverage."
+    },
+    {
+      "id": "CB",
+      "name": "Cornerback",
+      "abbreviation": "CB",
+      "category": "defense",
+      "keyAttributes": ["speed", "agility", "manCoverage", "zoneCoverage", "jumping"],
+      "developmentCurve": {
+        "peakAge": 27,
+        "primeYears": [25, 30],
+        "declineRate": "fast"
+      },
+      "draftValue": "very-high",
+      "description": "Lock down the best receivers. Elite corners need speed, agility, and a short memory."
+    },
+    {
+      "id": "SAF",
+      "name": "Safety",
+      "abbreviation": "SAF",
+      "category": "defense",
+      "keyAttributes": ["speed", "awareness", "tackling", "coverage", "intelligence"],
+      "developmentCurve": {
+        "peakAge": 28,
+        "primeYears": [26, 31],
+        "declineRate": "medium"
+      },
+      "draftValue": "medium",
+      "description": "The last line of defense. Smart, versatile players who can cover deep and support the run."
+    }
+  ],
+  "notes": {
+    "peakAge": "Age at which players typically reach maximum overall rating",
+    "primeYears": "Age range where players maintain elite performance",
+    "declineRate": "How quickly attributes decrease after prime years",
+    "draftValue": "General draft capital teams invest in this position"
+  }
+}

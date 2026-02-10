@@ -1,0 +1,58 @@
+# Docker Compose Configuration for Gridiron Legacy
+version: '3.8'
+
+services:
+  # PostgreSQL - Player data and statistics
+  postgres:
+    image: postgres:14-alpine
+    container_name: gridiron_postgres
+    environment:
+      POSTGRES_USER: gridiron_admin
+      POSTGRES_PASSWORD: gridiron_dev_password
+      POSTGRES_DB: gridiron_legacy
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gridiron_admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MongoDB - Event trees and narrative content
+  mongodb:
+    image: mongo:6
+    container_name: gridiron_mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: gridiron_dev_password
+      MONGO_INITDB_DATABASE: gridiron_legacy
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis - Caching and session management
+  redis:
+    image: redis:7-alpine
+    container_name: gridiron_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  mongodb_data:
+  redis_data:

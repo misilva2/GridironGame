@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Styles - The Foundation of Legends */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #1a472a 0%, #0f2818 100%);
+  color: #f3f4f6;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a472a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #339970;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #55b389;
+}
+
+/* Game UI Components */
+.btn-primary {
+  @apply bg-gridiron-green-600 hover:bg-gridiron-green-500 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl;
+}
+
+.btn-secondary {
+  @apply bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200;
+}
+
+.stat-card {
+  @apply bg-gray-800 bg-opacity-50 backdrop-blur-sm rounded-lg p-4 border border-gray-700 hover:border-gridiron-green-500 transition-all duration-200;
+}
+
+.game-card {
+  @apply bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-6 shadow-2xl border border-gray-700 hover:border-field-gold-500 transition-all duration-300;
+}
+
+/* Text Styles */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-field-gold-400 to-field-gold-600;
+}
+
+.text-emphasis {
+  @apply text-gridiron-green-400 font-semibold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+/* Loading States */
+.loading-spinner {
+  border: 3px solid rgba(51, 153, 112, 0.3);
+  border-top: 3px solid #339970;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 backdrop-blur-sm;
+}
+
+/* Utility Classes */
+.container-game {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.divider {
+  @apply border-t border-gray-700 my-6;
+}

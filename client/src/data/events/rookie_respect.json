@@ -1,0 +1,118 @@
+{
+  "id": "rookie_respect",
+  "title": "Earning Your Stripes",
+  "description": "Week 3 of training camp. A veteran linebacker calls you out in front of the team. 'Yo, rook! You think that fancy first-round contract means you earned anything? Out here, you're nobody until you prove it.' The locker room watches. How you respond matters.",
+  
+  "category": "team",
+  "rarity": 50,
+  "repeatable": false,
+  
+  "triggers": {
+    "careerStage": "rookie",
+    "currentLeague": "nfl",
+    "week": 3
+  },
+  
+  "choices": [
+    {
+      "id": "humble_response",
+      "text": "Show respect - 'You're right. I'm here to learn from vets like you.'",
+      "effects": {
+        "leadership": 3
+      },
+      "outcomes": [
+        {
+          "weight": 70,
+          "text": "The linebacker nods slowly, then cracks a smile. 'A'ight, I respect that. Let me show you how we do things.' After practice, several veterans give you pointers. You've gained their respect the right way.",
+          "results": {
+            "happiness": 10,
+            "awareness": 5,
+            "relationshipChanges": {
+              "veterans": 30,
+              "coach": 15
+            }
+          }
+        },
+        {
+          "weight": 30,
+          "text": "He smirks. 'Damn right.' But throughout practice, you notice his challenges get tougher. He's testing you. This is going to be a long camp.",
+          "results": {
+            "workEthic": 5,
+            "relationshipChanges": {
+              "veterans": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "confident_response",
+      "text": "Stand your ground - 'I was drafted for a reason. Let's settle it on the field.'",
+      "requirements": {
+        "minAttribute": { "attribute": "confidence", "value": 75 }
+      },
+      "effects": {
+        "confidence": 10
+      },
+      "outcomes": [
+        {
+          "weight": 50,
+          "text": "His eyes narrow. 'Bet.' The next drill, you go head-to-head. You make the play. The locker room erupts - half cheering, half stunned. He walks over and daps you up. 'A'ight rook, you got game. But watch your back.' You've earned respect through performance.",
+          "results": {
+            "confidence": 10,
+            "fame": 10,
+            "relationshipChanges": {
+              "veterans": 15,
+              "teammates": 20,
+              "coach": 10
+            },
+            "unlockAchievement": "rookie_statement"
+          }
+        },
+        {
+          "weight": 50,
+          "text": "The drill doesn't go your way. He burns you. 'That's what I thought!' The locker room is silent. You'll have to rebuild credibility the hard way.",
+          "results": {
+            "confidence": -15,
+            "happiness": -10,
+            "relationshipChanges": {
+              "veterans": -20,
+              "teammates": -10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ignore_response",
+      "text": "Say nothing - just put your head down and keep working",
+      "effects": {
+        "workEthic": 5
+      },
+      "outcomes": [
+        {
+          "weight": 60,
+          "text": "'Oh, silent treatment? Cool, cool.' He laughs it off, but you notice him watching you during drills. Over the next few weeks, your work speaks louder than words. Eventually, he gives you a nod of approval. Respect earned through action.",
+          "results": {
+            "workEthic": 5,
+            "awareness": 3,
+            "relationshipChanges": {
+              "veterans": 20
+            }
+          }
+        },
+        {
+          "weight": 40,
+          "text": "Your silence is taken as weakness. The hazing intensifies. Carry the veterans' pads. Last in line for water. Classic rookie treatment. You'll need to prove yourself another way.",
+          "results": {
+            "happiness": -15,
+            "confidence": -5,
+            "relationshipChanges": {
+              "veterans": -10
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

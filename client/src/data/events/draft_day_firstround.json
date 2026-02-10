@@ -1,0 +1,124 @@
+{
+  "id": "draft_day_first_round",
+  "title": "The Wait",
+  "description": "Draft day. You're projected late first round, but nothing is guaranteed. The Commissioner walks to the podium for pick #28. Your phone vibrates - unknown number with your area code. Your agent leans forward. 'This could be it.'",
+  
+  "category": "draft",
+  "rarity": 80,
+  "oneTime": true,
+  
+  "triggers": {
+    "careerStage": "draft",
+    "minDraftRank": 20,
+    "maxDraftRank": 35,
+    "minOverall": 72
+  },
+  
+  "choices": [
+    {
+      "id": "answer_confident",
+      "text": "Answer immediately - show them you're eager and ready",
+      "effects": {
+        "confidence": 5
+      },
+      "outcomes": [
+        {
+          "weight": 75,
+          "text": "'Welcome to the team, kid. We're selecting you with pick #28.' Your dream is real. You're a first-round NFL draft pick. Your family erupts in celebration. The cameras find you. This is your moment.",
+          "results": {
+            "drafted": true,
+            "draftRound": 1,
+            "money": 12000000,
+            "fame": 30,
+            "happiness": 50,
+            "unlockAchievement": "first_round_pick"
+          }
+        },
+        {
+          "weight": 25,
+          "text": "It's a reporter asking for a comment. 'How do you feel about not being selected yet?' The moment deflates. You watch another name get called. Still waiting.",
+          "results": {
+            "confidence": -10,
+            "fame": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer_calm",
+      "text": "Take a deep breath, compose yourself, then answer professionally",
+      "requirements": {
+        "minAttribute": { "attribute": "composure", "value": 70 }
+      },
+      "effects": {
+        "composure": 5
+      },
+      "outcomes": [
+        {
+          "weight": 85,
+          "text": "The GM's voice is warm. 'Your film study impressed us. Your composure in interviews sealed it. With pick 28, we select...' He pauses. 'YOU.' First round. You maintain your cool, but inside you're screaming with joy.",
+          "results": {
+            "drafted": true,
+            "draftRound": 1,
+            "money": 12000000,
+            "fame": 30,
+            "happiness": 50,
+            "composure": 5,
+            "relationshipChanges": {
+              "coach": 20
+            },
+            "unlockAchievement": "first_round_pick"
+          }
+        },
+        {
+          "weight": 15,
+          "text": "Same area code, different team. They're calling to say you were their backup plan, but they went another direction. Professional, but crushing.",
+          "results": {
+            "confidence": -5,
+            "composure": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ignore_call",
+      "text": "Let it go to voicemail - if they want you, they'll leave a message",
+      "effects": {
+        "confidence": 10
+      },
+      "outcomes": [
+        {
+          "weight": 40,
+          "text": "They call back immediately. The GM chuckles. 'Playing hard to get? Smart. We like that swagger. You're our guy at 28.' First round, baby. Your patience paid off.",
+          "results": {
+            "drafted": true,
+            "draftRound": 1,
+            "money": 12000000,
+            "fame": 30,
+            "happiness": 50,
+            "confidence": 10,
+            "unlockAchievement": "first_round_pick"
+          }
+        },
+        {
+          "weight": 40,
+          "text": "No voicemail. Pick #28: NOT YOU. Another player's name echoes through the theater. Was that your team? You'll never know. The wait continues into round 2.",
+          "results": {
+            "confidence": -15,
+            "happiness": -20,
+            "fame": 5
+          }
+        },
+        {
+          "weight": 20,
+          "text": "Voicemail: 'Hey, we really wanted you, but when you didn't answer we panicked and took someone else. Sorry.' You stare at your phone in disbelief. What have you done?",
+          "results": {
+            "confidence": -25,
+            "happiness": -30,
+            "draftRound": 2
+          }
+        }
+      ]
+    }
+  ]
+}
